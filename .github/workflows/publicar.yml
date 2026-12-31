@@ -23,7 +23,7 @@ jobs:
           VERSION="1.${{ github.run_number }}"
           NOTAS="$(git log -1 --pretty=%s)"
           mkdir sitio
-          cp index.html three.min.js three-LICENSE.txt manifest.json sw.js icono.png sitio/
+          cp -r fuentes index.html three.min.js three-LICENSE.txt manifest.json sw.js icono.png sitio/
           sed -i "s/__VERSION__/$VERSION/" sitio/index.html
           jq -n --arg v "$VERSION" --arg n "$NOTAS" '{version:$v,notas:$n}' > sitio/version.json
       - uses: actions/configure-pages@v5

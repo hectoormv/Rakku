@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="carga">#4a2f82</color>
+    <color name="fondo_icono">#1a0b4e</color>
+    <style name="Rakku" parent="android:Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@color/carga</item>
+        <item name="android:statusBarColor">@color/carga</item>
+        <item name="android:navigationBarColor">@color/carga</item>
+    </style>
+</resources>

@@ -1,0 +1,59 @@
+name: Crear el APK
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['README.md']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: apk
+  cancel-in-progress: true
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      NUMERO: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Meter el juego en la app
+        run: |
+          D=android/app/src/main/assets/juego
+          mkdir -p $D
+          cp -r index.html three.min.js three-LICENSE.txt manifest.json icono.png fuentes $D/
+          sed -i "s/__VERSION__/1.$NUMERO/" $D/index.html
+          (cd $D && zip -qr "$GITHUB_WORKSPACE/juego.zip" .)
+      - name: Preparar la firma
+        env:
+          FIRMA: ${{ secrets.FIRMA }}
+        run: |
+          F="$RUNNER_TEMP/firma.p12"
+          if [ -n "$FIRMA" ]; then
+            echo "$FIRMA" | base64 -d > "$F"
+            echo "NOTA=" >> "$GITHUB_ENV"
+          else
+            echo "::warning::Falta el secreto FIRMA. Este APK usa una firma temporal."
+            keytool -genkeypair -keystore "$F" -storetype PKCS12 -storepass rakku-app -alias rakku -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Rakku"
+            echo "NOTA=Si ya tienes Rakku, actualízalo desde el propio juego." >> "$GITHUB_ENV"
+          fi
+          echo "FIRMA_ARCHIVO=$F" >> "$GITHUB_ENV"
+          echo "FIRMA_CLAVE=rakku-app" >> "$GITHUB_ENV"
+      - name: Compilar
+        run: gradle -p android assembleRelease --no-daemon --stacktrace
+      - name: Comprobar el APK
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk Rakku.apk
+          B=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$B/apksigner" verify --print-certs Rakku.apk
+          "$B/aapt2" dump badging Rakku.apk | grep -E "^package|sdkVersion|application-label:"
+      - name: Publicar la descarga
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v1.$NUMERO" Rakku.apk juego.zip --target "$GITHUB_SHA" --title "$(git log -1 --pretty=%s)" --notes "Descarga Rakku.apk y ábrelo en tu móvil Android. $NOTA"
