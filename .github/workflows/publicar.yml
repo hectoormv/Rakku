@@ -2,6 +2,7 @@ name: Publicar el juego
 on:
   push:
     branches: [main]
+    paths-ignore: ['README.md', 'docs/**', 'android/**', '.github/workflows/apk.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -11,7 +12,25 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
+  mirar:
+    runs-on: ubuntu-latest
+    outputs:
+      activo: ${{ steps.pages.outputs.activo }}
+    steps:
+      - name: Ver si Pages está activado
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" --silent 2>/dev/null; then
+            echo "activo=si" >> "$GITHUB_OUTPUT"
+          else
+            echo "activo=no" >> "$GITHUB_OUTPUT"
+            echo "::notice::Pages no está activado, así que no se publica la versión web. Se activa en Settings > Pages."
+          fi
   publicar:
+    needs: mirar
+    if: needs.mirar.outputs.activo == 'si'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

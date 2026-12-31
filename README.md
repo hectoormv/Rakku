@@ -1,33 +1,42 @@
-# Rakku
+<p align="center">
+  <img src="docs/portada.webp" alt="Rakku: tres mapaches en una azotea de noche, rodeados de globos">
+</p>
 
-Juego de defensa por oleadas en 3D para móvil. Rakku y su banda de mapaches protegen su pizza de los globos que se han escapado de la feria.
+<p align="center">
+  <b>Los globos de la feria van a por la pizza de los mapaches. ¡Reviéntalos!</b>
+</p>
 
-- 25 niveles en 15 mapas
-- 15 defensores que se desbloquean al subir de nivel, con ametralladora y láser
-- Globos metalizados, de acero y estrellas de oro
-- Avisa cuando hay una versión nueva
+<p align="center">
+  <a href="https://github.com/hectoormv/Rakku/releases/latest/download/Rakku.apk"><img src="docs/descargar.webp" width="320" alt="Descargar para Android"></a>
+</p>
 
-## Descargar para Android
+<p align="center">
+  <img src="docs/inicio.webp" width="31%" alt="Portada del juego">
+  <img src="docs/playa.webp" width="31%" alt="Partida en la playa">
+  <img src="docs/luna.webp" width="31%" alt="Partida en la luna">
+</p>
 
-[Descargar Rakku.apk](https://github.com/hectoormv/Rakku/releases/latest/download/Rakku.apk) y ábrelo en el móvil. Android pedirá permiso para instalar apps desde el navegador.
+## 15 defensores
 
-Las actualizaciones se descargan dentro del juego: sale un aviso y basta con pulsar **Actualizar**. Solo hace falta un APK nuevo si cambia la propia app (la carpeta `android`). Para poder instalarlo encima del anterior, el repositorio necesita un secreto `FIRMA` con la firma de la app; sin él, cada APK lleva una firma temporal.
+Empiezas con cuatro y consigues los demás al subir de nivel.
 
-## Jugar en la web
+<p align="center">
+  <img src="docs/defensores.webp" alt="Los 15 defensores del juego">
+</p>
 
-Abre la página del juego en el móvil. Para tenerlo como una app, usa «Añadir a pantalla de inicio» en el menú del navegador.
+## 25 niveles
 
-## Publicar
+🏙️ Ciudad · 🎪 Feria · 🏖️ Playa · ❄️ Nieve · 🌙 Luna · 🏜️ Desierto · 🌋 Volcán
 
-1. En el repositorio, entra en **Settings > Pages** y en **Source** elige **GitHub Actions**.
-2. Sube cualquier cambio a la rama `main`. GitHub publica el juego solo.
+Cuando hay una versión nueva, el juego te avisa y se actualiza solo con pulsar un botón.
 
-## Actualizaciones
+<details>
+<summary>Para desarrolladores</summary>
 
-Cada subida a `main` crea una versión nueva (1.1, 1.2, 1.3...). Quien tenga el juego abierto verá el aviso con el botón **Actualizar** en unos minutos. El texto del aviso es el título del commit, así que escríbelo pensando en los jugadores.
+- **El juego** está en `index.html` y **la app de Android** en `android/`.
+- Cada subida a `main` crea una versión con su APK. El título del commit es el texto del aviso que ven los jugadores.
+- Para publicar la versión web, elige **GitHub Actions** en **Settings > Pages**.
+- El secreto `FIRMA` guarda la firma de la app. Sin él, un APK nuevo no se instala encima del anterior.
+- Hecho con [Three.js](https://threejs.org) (MIT). Tipografías Titan One y Baloo 2 (SIL OFL).
 
-No cambies `__VERSION__` a mano: lo rellena la acción al publicar.
-
-## Hecho con
-
-[Three.js](https://threejs.org) r128, con licencia MIT (`three-LICENSE.txt`). Tipografías Titan One y Baloo 2, con licencia SIL Open Font License.
+</details>
